@@ -313,9 +313,10 @@ OpenAI-compatible model API).
 <summary><b>Should I block GPTBot and the other AI crawlers?</b></summary>
 
 That's your call, and SEO Desk only reports it. Know the split: search and answer crawlers (OAI-SearchBot,
-ChatGPT-User, Claude-SearchBot, PerplexityBot) decide whether AI answers can cite you; training crawlers (GPTBot,
-ClaudeBot, CCBot, Google-Extended, Applebot-Extended) decide whether your pages train future models. Blocking the
-first group usually costs visibility.
+ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, MistralAI-User) decide
+whether AI answers can cite you; training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended,
+meta-externalagent, Amazonbot) decide whether your pages train future models. Blocking the first group usually costs
+visibility.
 </details>
 
 <details>

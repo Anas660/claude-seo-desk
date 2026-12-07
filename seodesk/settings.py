@@ -22,8 +22,9 @@ SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
 OPENROUTER = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash"
 # AI crawlers that should be allowed to read the site (GEO), when config.yaml doesn't list its own.
-AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
-               "Google-Extended", "Applebot-Extended", "CCBot"]
+AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot",
+               "meta-externalagent", "Amazonbot", "DuckAssistBot", "MistralAI-User"]
 DEFAULT_CRAWL = {"max_pages": 150, "concurrency": 4, "timeout_s": 20}
 
 

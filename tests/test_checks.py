@@ -6,7 +6,7 @@ import pytest
 
 from seodesk import crawl, geo, serp
 from seodesk.errors import FatalError, LimitReached
-from seodesk.settings import Claim, Keyword
+from seodesk.settings import AI_CRAWLERS, Claim, Keyword
 
 from helpers import BAD_PAGE, GOOD_PAGE, SITE, fake_site, make_settings
 
@@ -59,6 +59,18 @@ def test_crawl_end_to_end_with_duplicates_and_summary():
     s = out["summary"]
     assert s["pages"] == 4 and s["ok"] == 3 and s["health"] == 25  # only / has no error
     assert s["aeo"]["faq_schema"] == 33
+
+
+def test_the_default_ai_crawlers_include_the_newer_search_and_training_bots():
+    assert {
+        "Claude-User",
+        "Perplexity-User",
+        "meta-externalagent",
+        "Amazonbot",
+        "DuckAssistBot",
+        "MistralAI-User",
+    } <= set(AI_CRAWLERS)
+    assert len(AI_CRAWLERS) == len(set(AI_CRAWLERS)) == 15
 
 
 def test_robots_reads_ai_crawler_access():
