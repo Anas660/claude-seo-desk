@@ -13,7 +13,7 @@ from seodesk.__main__ import main
 from seodesk.dashboard.auth import Auth, set_password
 from seodesk.dashboard.server import Dashboard, make_handler
 from seodesk.db import DB
-from seodesk.settings import Keyword, load, load_all, site_slugs
+from seodesk.settings import AI_CRAWLERS, Keyword, load, load_all, site_slugs
 
 from helpers import BRIEF_JSON, GOOD_PAGE, BAD_PAGE, SITE, FakeLLM, fake_site, make_settings
 from test_dashboard import call, login
@@ -63,6 +63,7 @@ def test_init_writes_a_config_that_loads(tmp_path, capsys):
     assert (tmp_path / "config.yaml").exists() and (tmp_path / ".env.example").exists()
     s = load(config=tmp_path / "config.yaml")
     assert s.slug == "example" and s.site == "https://www.example.com" and s.keywords and s.claims
+    assert s.ai_crawlers == AI_CRAWLERS
     assert all(k.country in dataforseo.LOCATIONS for k in s.keywords)
     assert s.claims[0].unless.search("we have no SOC 2 report")
     (tmp_path / "config.yaml").write_text("sites: [mine]\n")
